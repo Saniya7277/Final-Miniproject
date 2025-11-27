@@ -1,0 +1,172 @@
+{% extends "base.html" %}
+{% block title %}Detailed EEG Report Explanation{% endblock %}
+
+{% block content %}
+
+<style>
+    body {
+        background: linear-gradient(135deg, #0a1a3a 0%, #1a0a2a 100%);
+    }
+    .explanation-container {
+        max-width: 1000px;
+        margin: 0 auto;
+        padding: 40px 20px;
+    }
+    .header-section {
+        background: linear-gradient(135deg, #2a4aaa 0%, #3a6afc 100%);
+        padding: 40px;
+        border-radius: 15px;
+        text-align: center;
+        margin-bottom: 40px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    }
+    .header-section h2 {
+        color: #ffffff;
+        font-size: 2.5rem;
+        font-weight: 800;
+        margin-bottom: 15px;
+        text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    }
+    .header-section p {
+        color: #e0e8ff;
+        font-size: 1.1rem;
+        margin: 0;
+    }
+    .explanation-card {
+        background: #0a1a3a;
+        border-left: 5px solid #3a6afc;
+        padding: 25px 30px;
+        margin-bottom: 20px;
+        border-radius: 10px;
+        box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .explanation-card:hover {
+        transform: translateX(10px);
+        box-shadow: 0 8px 25px rgba(58, 106, 252, 0.4);
+    }
+    .explanation-number {
+        display: inline-block;
+        background: #3a6afc;
+        color: #ffffff;
+        font-weight: 800;
+        font-size: 1.3rem;
+        width: 40px;
+        height: 40px;
+        line-height: 40px;
+        text-align: center;
+        border-radius: 50%;
+        margin-right: 15px;
+        box-shadow: 0 4px 10px rgba(58, 106, 252, 0.5);
+    }
+    .explanation-text {
+        color: #ffffff;
+        font-size: 1.05rem;
+        line-height: 1.8;
+        display: inline-block;
+        vertical-align: top;
+        width: calc(100% - 60px);
+    }
+    .explanation-text strong {
+        color: #76a9ff;
+        font-weight: 700;
+    }
+    .disclaimer-box {
+        background: #1a0a2a;
+        border: 3px solid #ff6b6b;
+        padding: 25px;
+        border-radius: 12px;
+        margin-top: 40px;
+        box-shadow: 0 5px 20px rgba(255, 107, 107, 0.3);
+    }
+    .disclaimer-box h3 {
+        color: #ff6b6b;
+        font-weight: 700;
+        margin-bottom: 15px;
+        font-size: 1.5rem;
+    }
+    .disclaimer-box p {
+        color: #ffcccc;
+        font-size: 1rem;
+        line-height: 1.6;
+        margin: 0;
+    }
+    .back-button {
+        background: #3a6afc;
+        color: white;
+        font-weight: bold;
+        padding: 12px 30px;
+        border-radius: 25px;
+        border: none;
+        font-size: 1.1rem;
+        cursor: pointer;
+        transition: background 0.3s ease, transform 0.2s ease;
+        display: inline-block;
+        margin-top: 20px;
+        text-decoration: none;
+    }
+    .back-button:hover {
+        background: #2a5aec;
+        transform: scale(1.05);
+        color: white;
+    }
+    .icon {
+        font-size: 1.3rem;
+        margin-right: 8px;
+    }
+</style>
+
+<div class="explanation-container">
+    
+    <!-- Header Section -->
+    <div class="header-section">
+        <h2>🧠 Detailed EEG Report Interpretation</h2>
+        <p>A comprehensive 10-point educational breakdown of your uploaded report</p>
+    </div>
+
+    <!-- Explanation Points -->
+    {% if explanation_points and explanation_points|length > 0 %}
+        {% for point in explanation_points %}
+        <div class="explanation-card">
+            <span class="explanation-number">{{ loop.index }}</span>
+            <div class="explanation-text">{{ point|safe }}</div>
+        </div>
+        {% endfor %}
+    {% else %}
+        <div class="explanation-card">
+            <div class="explanation-text" style="width: 100%;">
+                <strong>No detailed explanation available.</strong> 
+                <br><br>
+                This may occur if the report file could not be processed or did not contain recognizable data patterns. 
+                Please ensure your report file is in a supported format (PDF, DOCX, TXT, CSV, JSON, or image) and contains 
+                EEG analysis results with confidence scores or pattern descriptions.
+            </div>
+        </div>
+    {% endif %}
+
+    <!-- Disclaimer Box -->
+    <div class="disclaimer-box">
+        <h3>⚠️ Critical Medical Disclaimer</h3>
+        <p>
+            <span class="icon">🏥</span> <strong>This analysis is for educational purposes ONLY.</strong>
+            <br><br>
+            <span class="icon">👨‍⚕️</span> This tool does NOT provide medical diagnosis, treatment recommendations, or professional medical advice.
+            <br><br>
+            <span class="icon">📋</span> All information presented here is based on automated pattern recognition and should NOT be used as the sole basis for any health-related decisions.
+            <br><br>
+            <span class="icon">🔬</span> Always consult with qualified healthcare professionals (neurologists, physicians, or certified EEG technologists) for proper medical evaluation and interpretation of EEG results.
+            <br><br>
+            <span class="icon">⚕️</span> If you have medical concerns or symptoms, seek immediate professional medical attention.
+        </p>
+    </div>
+
+    <!-- Back Button -->
+    <div style="text-align: center;">
+        <a href="javascript:history.back()" class="back-button">
+            ← Back to Learning Zone
+        </a>
+    </div>
+
+</div>
+
+{% endblock %}
